@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en" class="js">
+  <head>
+    <meta charset="UTF-8" />
+    <style>@view-transition { navigation: auto; }</style>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#ffffff" />
+    <script>
+      document.documentElement.classList.add('js');
+      (function () {
+        try {
+          var params = new URLSearchParams(location.search);
+          if (params.get('autostart') === '1') return;
+          if (!sessionStorage.getItem('misc-intro-seen') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            var h = document.documentElement;
+            h.setAttribute('data-intro', 'loading');
+            setTimeout(function () {
+              if (h.getAttribute('data-intro') === 'loading') {
+                h.setAttribute('data-intro', 'go');
+                var l = document.getElementById('loader');
+                if (l) l.remove();
+              }
+            }, 12000);
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="preload" href="/fonts/OverusedGrotesk-Medium.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/aistudio/favicon-32_4858415b.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/assets/aistudio/favicon_73db3e5a.png" />
+    <link rel="apple-touch-icon" href="/assets/aistudio/apple-touch-icon_058e50af.png" />
+
+    <title>MISC STUDIO — Tanishq Sharma, Creative Developer</title>
+    <meta
+      name="description"
+      content="MISC STUDIO is the studio of Tanishq Sharma, a creative developer and designer near Amsterdam. UX design and web development."
+    />
+    <link rel="canonical" href="https://miscstudio.nl/" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://miscstudio.nl/" />
+    <meta property="og:site_name" content="MISC STUDIO" />
+    <meta property="og:title" content="MISC STUDIO — Tanishq Sharma, Creative Developer" />
+    <meta property="og:description" content="Designer who codes, near Amsterdam. UX design and web development." />
+    <meta property="og:image" content="/assets/aistudio/logo_a2d8a1af.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "url": "https://miscstudio.nl/",
+        "name": "MISC STUDIO",
+        "author": {
+          "@type": "Person",
+          "name": "Tanishq Sharma",
+          "url": "https://miscstudio.nl/about",
+          "jobTitle": "Creative Developer"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
