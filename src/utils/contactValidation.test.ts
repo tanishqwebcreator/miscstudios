@@ -16,7 +16,7 @@ test('validateContactField validates first_name, email, and message', () => {
     validateContactField('email', 'not-an-email'),
     'That email does not look right. Check for a missing @ or a typo.'
   );
-  assert.equal(validateContactField('email', 'hello@miscstudio.nl'), '');
+  assert.equal(validateContactField('email', 'hello@nexorastudios.com'), '');
 
   assert.equal(validateContactField('message', ''), 'Please tell me a bit about your project.');
   assert.equal(

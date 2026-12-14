@@ -341,7 +341,7 @@ async function fitToTexture(
     for (let x = 0; x < TEX; x++) {
       const idx = (y * TEX + x) * 4;
       const srcA = d[idx + 3] / 255;
-      const whiteMask = Math.min(1, Math.max(0, (d[idx] - 40) / 180));
+      const whiteMask = Math.min(1, Math.max(0, (d[idx] - 25) / 120));
       const a = Math.round(srcA * whiteMask * 255);
       d[idx] = 255;
       d[idx + 1] = 255;
@@ -583,8 +583,12 @@ function createRenderer(canvas: HTMLCanvasElement) {
 }
 
 export function playGlassReveal(wrap: HTMLElement, options: GlassRevealOptions) {
-  const { logo = '/assets/aistudio/logo-640_fa1e29b1.webp', onDone, time: fixed, ...overrides } =
-    options;
+  const {
+    logo = '/assets/aistudio/036773da-76da-4004-ae0e-3b95ce37dcbf_929eb5f4.png',
+    onDone,
+    time: fixed,
+    ...overrides
+  } = options;
   const P = Object.assign({}, GLASS_DEFAULTS, overrides);
 
   const canvas = document.createElement('canvas');
@@ -642,7 +646,8 @@ export function playGlassReveal(wrap: HTMLElement, options: GlassRevealOptions) 
 
   function tick(now: number) {
     raf = 0;
-    time += Math.min(0.1, (now - last) / 1000);
+    const maxDt = renderer?.isSoftwareGl ? 0.4 : 0.1;
+    time += Math.min(maxDt, (now - last) / 1000);
     last = now;
     draw();
     if (time >= end) finish();

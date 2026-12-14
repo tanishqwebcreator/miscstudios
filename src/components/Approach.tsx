@@ -176,7 +176,7 @@ export const Approach: React.FC<ApproachProps> = ({ onOpenDetail }) => {
 
         <div className="bento">
           <article className="card bento__lead" data-reveal="">
-            <div className="avatars" role="img" aria-label="Tanishq Sharma, MISC STUDIO">
+            <div className="avatars" role="img" aria-label="Tanishq Sharma, Nexora Studios">
               <span className="avatar">
                 <img
                   src="/assets/aistudio/download_ae41be08.jpg"
@@ -188,7 +188,7 @@ export const Approach: React.FC<ApproachProps> = ({ onOpenDetail }) => {
               </span>
               <span className="avatar avatar--logo">
                 <img
-                  src="/assets/aistudio/logo-192_ce6ecf7d.webp"
+                  src="/assets/aistudio/036773da-76da-4004-ae0e-3b95ce37dcbf_929eb5f4.png"
                   alt=""
                   width={128}
                   height={128}

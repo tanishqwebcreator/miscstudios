@@ -26,7 +26,7 @@ function resolveContent(href: string): DetailContent {
       title: 'Tanishq Sharma',
       subtitle: 'Creative developer & designer.',
       body: [
-        'MISC STUDIO is the independent studio of Tanishq Sharma. You work directly with one person from the first intro call and wireframes all the way through frontend/backend engineering, security hardening, and post-launch handover.',
+        'Nexora Studios is the independent studio of Tanishq Sharma. You work directly with one person from the first intro call and wireframes all the way through frontend/backend engineering, security hardening, and post-launch handover.',
         'Every project starts with clear architecture and a fixed quote before a single line of code is written—no handoffs between separate sales, design, and engineering teams.',
       ],
       tags: ['Design -> Code', 'Security-First'],
@@ -67,7 +67,7 @@ function resolveContent(href: string): DetailContent {
       title: 'Career & Craft',
       subtitle: 'Bridging visual craft, interactive engineering, and application security.',
       body: [
-        'With hands-on experience spanning UX design, modern frontend ecosystems (Next.js, Three.js, D3, GSAP), backend APIs (Node.js, MongoDB), and web security hardening, MISC STUDIO focuses on small, focused builds with high accountability.',
+        'With hands-on experience spanning UX design, modern frontend ecosystems (Next.js, Three.js, D3, GSAP), backend APIs (Node.js, MongoDB), and web security hardening, Nexora Studios focuses on small, focused builds with high accountability.',
         'Available for select client projects, interactive data stories, and product launch sites.',
       ],
       tags: ['Creative Development', 'UI Engineering', 'Data Visualisation', 'Pen-Testing Mindset'],
@@ -81,7 +81,7 @@ function resolveContent(href: string): DetailContent {
     return {
       eyebrow: project.tag,
       title: project.title,
-      subtitle: 'Selected case study from MISC STUDIO.',
+      subtitle: 'Selected case study from Nexora Studios.',
       body: [
         project.summary,
         'Thoughtfully designed and engineered end-to-end with responsive layouts, accessible controls, and bespoke visual details matching the client’s brand.',
@@ -92,7 +92,7 @@ function resolveContent(href: string): DetailContent {
   }
 
   return {
-    eyebrow: 'MISC STUDIO',
+    eyebrow: 'Nexora Studios',
     title: 'Project Details',
     subtitle: 'Design, build and secure.',
     body: ['Start with a free, no-obligation intro call to scope your next project.'],
@@ -206,7 +206,7 @@ export const DetailView: React.FC<DetailViewProps> = ({
             <Signature
               mode="play"
               pen="fountain"
-              role="Founder misc Studio"
+              role="Founder, Nexora Studios"
               autoplay
               frame
               line

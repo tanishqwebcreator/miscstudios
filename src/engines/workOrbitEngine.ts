@@ -1,6 +1,6 @@
 import type Lenis from 'lenis';
 import type { ProjectItem } from '../data/projects';
-import { miscDots } from './particleField';
+import { nexoraDots } from './particleField';
 
 const RADIUS = 6;
 const CAMERA_Z = 19;
@@ -232,10 +232,10 @@ function initOrbitScene(
     x.fillRect(0, 0, c.width, c.height);
     x.setLineDash([18, 14]);
     x.lineWidth = 4;
-    x.strokeStyle = '#2430ff';
+    x.strokeStyle = '#003af9';
     x.strokeRect(40, 40, c.width - 80, c.height - 80);
     x.setLineDash([]);
-    x.fillStyle = '#2430ff';
+    x.fillStyle = '#003af9';
     x.beginPath();
     x.arc(c.width / 2, 360, 70, 0, Math.PI * 2);
     x.fill();
@@ -306,8 +306,8 @@ function initOrbitScene(
         uFade: { value: new THREE.Vector2(FADE_FROM, FADE_TO) },
         uAlong: { value: 0 },
         uSpan: { value: CARD_W / RADIUS },
-        uCell: { value: miscDots.GAP * renderer.getPixelRatio() },
-        uDot: { value: new THREE.Color(miscDots.color(canvas)) },
+        uCell: { value: nexoraDots.GAP * renderer.getPixelRatio() },
+        uDot: { value: new THREE.Color(nexoraDots.color(canvas)) },
       },
     });
     materialsToDispose.push(mat);

@@ -1,4 +1,4 @@
-export const miscDots = {
+export const nexoraDots = {
   GAP: 4,
   DOT: 2,
   REACH: 175,
@@ -7,7 +7,7 @@ export const miscDots = {
     return (
       getComputedStyle(el).getPropertyValue('--dot-color').trim() ||
       getComputedStyle(document.documentElement).getPropertyValue('--color-accent').trim() ||
-      '#2430ff'
+      '#003af9'
     );
   },
   get reduced() {
@@ -42,10 +42,10 @@ export interface ParticleFieldOptions {
 
 export function initParticles(options: ParticleFieldOptions) {
   const o = {
-    src: '/assets/aistudio/logo-640_fa1e29b1.webp',
+    src: '/assets/aistudio/036773da-76da-4004-ae0e-3b95ce37dcbf_929eb5f4.png',
     source: null as ((ctx: CanvasRenderingContext2D, w: number, h: number) => void) | null,
-    gap: miscDots.GAP,
-    dot: miscDots.DOT,
+    gap: nexoraDots.GAP,
+    dot: nexoraDots.DOT,
     align: 'center' as 'center' | 'right',
     inset: 0 as number | ((w: number, h: number) => number),
     mode: 'threshold' as 'threshold' | 'halftone',
@@ -69,9 +69,9 @@ export function initParticles(options: ParticleFieldOptions) {
   const ctx = canvas.getContext('2d');
   if (!ctx) return null;
 
-  const reduced = miscDots.reduced;
-  const REACH = miscDots.REACH;
-  const PUSH = miscDots.PUSH;
+  const reduced = nexoraDots.reduced;
+  const REACH = nexoraDots.REACH;
+  const PUSH = nexoraDots.PUSH;
 
   let n = 0;
   let hx = new Float32Array(0);
@@ -259,9 +259,9 @@ export function initParticles(options: ParticleFieldOptions) {
     if (formAt >= 0) placeStarts();
   };
 
-  let dotColor = miscDots.color(canvas);
+  let dotColor = nexoraDots.color(canvas);
   const onThemeChange = () => {
-    dotColor = miscDots.color(canvas);
+    dotColor = nexoraDots.color(canvas);
     draw(performance.now(), false);
   };
   window.addEventListener('themechange', onThemeChange);
@@ -439,7 +439,7 @@ export function mountSeam(section: HTMLElement) {
   const ctx = canvas.getContext('2d');
   if (!ctx) return () => canvas.remove();
 
-  const G = miscDots.GAP;
+  const G = nexoraDots.GAP;
   const ph1 = Math.random() * 6.28;
   const ph2 = Math.random() * 6.28;
   const rand = (x: number, y: number) => {
@@ -475,7 +475,7 @@ export function mountSeam(section: HTMLElement) {
         const t = y / (H * reach);
         const v = (1 - t) * 1.5 - rand(x, y) * 0.55;
         if (v <= 0) continue;
-        const s = v >= 0.85 ? G : v >= 0.45 ? 3 : miscDots.DOT;
+        const s = v >= 0.85 ? G : v >= 0.45 ? 3 : nexoraDots.DOT;
         ctx.rect(x, y, s, s);
       }
     }
@@ -501,7 +501,7 @@ export function mountSeam(section: HTMLElement) {
 
 export function mountCursorHalo() {
   if (
-    miscDots.reduced ||
+    nexoraDots.reduced ||
     !window.matchMedia('(hover: hover) and (pointer: fine)').matches
   ) {
     return () => {};

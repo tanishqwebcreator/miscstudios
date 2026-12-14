@@ -13,9 +13,9 @@ export function getLoaderIconRect(stage: HTMLElement | null): DOMRect | null {
   const half = parseFloat(getComputedStyle(stage).getPropertyValue('--glass-icon-half')) || 0;
   if (!half || !r.width) return null;
   const scale = r.width / window.innerWidth;
-  const m = half * scale * 0.704;
+  const m = half * scale * 0.593;
   const cx = r.left + r.width / 2;
-  const cy = r.top + r.height / 2 + half * scale * 0.078;
+  const cy = r.top + r.height / 2;
   return new DOMRect(cx - m, cy - m, m * 2, m * 2);
 }
 
@@ -50,7 +50,7 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({
     }
 
     try {
-      sessionStorage.setItem('misc-intro-seen', '1');
+      sessionStorage.setItem('nexora-intro-seen', '1');
     } catch {
       // ignore storage errors
     }
@@ -124,8 +124,11 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({
     };
 
     reveal = playGlassReveal(stage, {
-      logo: '/assets/aistudio/logo-640_fa1e29b1.webp',
+      logo: '/assets/aistudio/036773da-76da-4004-ae0e-3b95ce37dcbf_929eb5f4.png',
       background: '#141414',
+      logoScale: 0.64,
+      markShare: 0.593,
+      logoOffset: [0, 0],
       onDone: () => {
         nameTimeout = window.setTimeout(showName, 300);
       },
@@ -145,7 +148,7 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({
       nameTimeout = window.setTimeout(showName, 800);
     }
 
-    safetyTimeout = window.setTimeout(dismiss, 10000);
+    safetyTimeout = window.setTimeout(dismiss, 16000);
 
     return () => {
       window.clearTimeout(nameTimeout);
@@ -164,21 +167,21 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({
           className={`loader${leaving ? ' is-leaving' : ''}`}
           id="loader"
           role="img"
-          aria-label="MISC Studio"
+          aria-label="Nexora Studios"
         >
           <div className="loader__stage" ref={stageRef}>
             <img
               ref={fallbackRef}
               className="loader__fallback"
-              src="/assets/aistudio/logo-640_fa1e29b1.webp"
+              src="/assets/aistudio/036773da-76da-4004-ae0e-3b95ce37dcbf_929eb5f4.png"
               alt=""
               fetchPriority="high"
               hidden={!showFallback}
             />
             <div className="loader__lockup" ref={lockupRef} aria-hidden="true">
               <div className="loader__words" ref={wordsRef}>
-                <span>MISC</span>
-                <span>STUDIO</span>
+                <span>NEXORA</span>
+                <span>STUDIOS</span>
               </div>
             </div>
           </div>

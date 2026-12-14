@@ -39,7 +39,7 @@ export function mountProcessDial(
   let vx = new Float32Array(0);
   let vy = new Float32Array(0);
   let burst = new Float32Array(0);
-  let dotColor = '#2430ff';
+  let dotColor = '#003af9';
   const dotSize = DOT;
   const pointer = { x: -9999, y: -9999 };
   let fieldSize = 0;

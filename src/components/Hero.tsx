@@ -9,7 +9,7 @@ interface HeroProps {
   onNavigateHash: (hash: string) => void;
 }
 
-const WORDMARK_CHARS = ['M', 'I', 'S', 'C', '\u00A0', 'S', 'T', 'U', 'D', 'I', 'O'];
+const WORDMARK_CHARS = ['N', 'E', 'X', 'O', 'R', 'A', '\u00A0', 'S', 'T', 'U', 'D', 'I', 'O', 'S'];
 
 export const Hero: React.FC<HeroProps> = ({ introPromise, onNavigateHash }) => {
   const time = useAmsterdamTime();
@@ -30,7 +30,7 @@ export const Hero: React.FC<HeroProps> = ({ introPromise, onNavigateHash }) => {
     const api = initParticles({
       canvas,
       container: host,
-      src: '/assets/aistudio/logo-640_fa1e29b1.webp',
+      src: '/assets/aistudio/036773da-76da-4004-ae0e-3b95ce37dcbf_929eb5f4.png',
       align: 'right',
       fill: (w, h) => (w < 1024 ? Math.min(h * 1.1, w * 1.38) : Math.min(h * 2, w * 1.05)),
       inset: (w) => (w < 1024 ? -w * 0.28 : -w * 0.3),

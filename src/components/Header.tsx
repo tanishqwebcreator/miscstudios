@@ -18,19 +18,19 @@ export const Header: React.FC<HeaderProps> = ({
       <a
         className="brand"
         href="#top"
-        aria-label="MISC STUDIO, back to top"
+        aria-label="Nexora Studios, back to top"
         onClick={(e) => {
           e.preventDefault();
           onNavigateHash('#top');
         }}
       >
         <img
-          src="/assets/aistudio/logo-192_ce6ecf7d.webp"
+          src="/assets/aistudio/036773da-76da-4004-ae0e-3b95ce37dcbf_929eb5f4.png"
           alt=""
           width={38}
           height={38}
         />
-        <span className="brand__word">MISC STUDIO</span>
+        <span className="brand__word">NEXORA STUDIOS</span>
       </a>
 
       <nav className="header-actions" aria-label="Quick links">

@@ -28,13 +28,13 @@ export const Footer: React.FC<FooterProps> = ({ onNavigateHash, onOpenDetail }) 
         assemble: 'view',
         threshold: 0.45,
         source: (ctx, w, h) => {
-          // Render clean geometric "MISC" wordmark in Overused Grotesk for pixel grid sampling
+          // Render clean geometric "NEXORA" wordmark in Overused Grotesk for pixel grid sampling
           let fontSize = h * 1.05;
           ctx.font = `600 ${fontSize}px "Overused Grotesk", -apple-system, BlinkMacSystemFont, sans-serif`;
           if ('letterSpacing' in ctx) {
             ctx.letterSpacing = `${(-0.055 * fontSize).toFixed(1)}px`;
           }
-          const metrics = ctx.measureText('MISC');
+          const metrics = ctx.measureText('NEXORA');
           if (metrics.width > w * 0.94) {
             fontSize *= (w * 0.94) / metrics.width;
             ctx.font = `600 ${fontSize}px "Overused Grotesk", -apple-system, BlinkMacSystemFont, sans-serif`;
@@ -45,7 +45,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigateHash, onOpenDetail }) 
           ctx.fillStyle = '#ffffff';
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
-          ctx.fillText('MISC', w / 2, h / 2 + fontSize * 0.05);
+          ctx.fillText('NEXORA', w / 2, h / 2 + fontSize * 0.05);
         },
       });
     };
@@ -121,17 +121,17 @@ export const Footer: React.FC<FooterProps> = ({ onNavigateHash, onOpenDetail }) 
               }}
             >
               <img
-                src="/assets/aistudio/logo-192_ce6ecf7d.webp"
+                src="/assets/aistudio/036773da-76da-4004-ae0e-3b95ce37dcbf_929eb5f4.png"
                 alt=""
                 width={38}
                 height={38}
                 loading="lazy"
               />
               <span className="brand__word" style={{ display: 'inline' }}>
-                MISC STUDIO
+                NEXORA STUDIOS
               </span>
             </a>
-            <p>Design, build and secure. A small studio in the Netherlands.</p>
+            <p>Design, build and secure. An independent creative web studio.</p>
             <span className="status">Available for new projects</span>
           </div>
 

@@ -81,7 +81,7 @@ export const GLASS_DEFAULTS = {
   sheen: 1,
   lightTurn: 0.9,
   background: '#171411',
-  plateColor: '#2430ff',
+  plateColor: '#003af9',
   logoColor: '#fffdf9',
 };
 

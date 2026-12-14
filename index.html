@@ -11,50 +11,46 @@
         try {
           var params = new URLSearchParams(location.search);
           if (params.get('autostart') === '1') return;
-          if (!sessionStorage.getItem('misc-intro-seen') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          if (!sessionStorage.getItem('nexora-intro-seen') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
             var h = document.documentElement;
             h.setAttribute('data-intro', 'loading');
             setTimeout(function () {
               if (h.getAttribute('data-intro') === 'loading') {
                 h.setAttribute('data-intro', 'go');
                 var l = document.getElementById('loader');
-                if (l) l.remove();
+                if (l) l.style.display = 'none';
               }
-            }, 12000);
+            }, 18000);
           }
         } catch (e) {}
       })();
     </script>
     <link rel="preload" href="/fonts/OverusedGrotesk-Medium.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="icon" type="image/png" sizes="32x32" href="/assets/aistudio/favicon-32_4858415b.png" />
-    <link rel="icon" type="image/png" sizes="192x192" href="/assets/aistudio/favicon_73db3e5a.png" />
-    <link rel="apple-touch-icon" href="/assets/aistudio/apple-touch-icon_058e50af.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/aistudio/036773da-76da-4004-ae0e-3b95ce37dcbf_929eb5f4.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/assets/aistudio/036773da-76da-4004-ae0e-3b95ce37dcbf_929eb5f4.png" />
+    <link rel="apple-touch-icon" href="/assets/aistudio/036773da-76da-4004-ae0e-3b95ce37dcbf_929eb5f4.png" />
 
-    <title>MISC STUDIO — Tanishq Sharma, Creative Developer</title>
+    <title>Nexora Studios — Tanishq Sharma, Creative Developer</title>
     <meta
       name="description"
-      content="MISC STUDIO is the studio of Tanishq Sharma, a creative developer and designer near Amsterdam. UX design and web development."
+      content="Nexora Studios is the studio of Tanishq Sharma, a creative developer and designer. UX design and web development."
     />
-    <link rel="canonical" href="https://miscstudio.nl/" />
 
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://miscstudio.nl/" />
-    <meta property="og:site_name" content="MISC STUDIO" />
-    <meta property="og:title" content="MISC STUDIO — Tanishq Sharma, Creative Developer" />
-    <meta property="og:description" content="Designer who codes, near Amsterdam. UX design and web development." />
-    <meta property="og:image" content="/assets/aistudio/logo_a2d8a1af.png" />
+    <meta property="og:site_name" content="Nexora Studios" />
+    <meta property="og:title" content="Nexora Studios — Tanishq Sharma, Creative Developer" />
+    <meta property="og:description" content="Designer who codes at Nexora Studios. UX design and web development." />
+    <meta property="og:image" content="/assets/aistudio/036773da-76da-4004-ae0e-3b95ce37dcbf_929eb5f4.png" />
     <meta name="twitter:card" content="summary_large_image" />
 
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "WebSite",
-        "url": "https://miscstudio.nl/",
-        "name": "MISC STUDIO",
+        "name": "Nexora Studios",
         "author": {
           "@type": "Person",
           "name": "Tanishq Sharma",
-          "url": "https://miscstudio.nl/about",
           "jobTitle": "Creative Developer"
         }
       }
