@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Analytics } from '@vercel/analytics/react';
 import { Approach } from './components/Approach';
 import { ContactForm } from './components/ContactForm';
 import { DetailView } from './components/DetailView';
@@ -195,6 +196,8 @@ export default function App() {
         onClose={handleCloseDetail}
         onNavigateHash={scrollToHash}
       />
+
+      <Analytics />
     </>
   );
 }
