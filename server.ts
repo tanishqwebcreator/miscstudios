@@ -35,6 +35,10 @@ async function startServer() {
     res.json({ ok: true });
   });
 
+  app.get('/googlefd4499c45537e52e.html', (_req, res) => {
+    res.type('text/html').send('google-site-verification: googlefd4499c45537e52e.html');
+  });
+
   app.post('/api/contact', async (req, res) => {
     const ip =
       (typeof req.headers['x-forwarded-for'] === 'string'

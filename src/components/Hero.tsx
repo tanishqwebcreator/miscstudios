@@ -48,34 +48,51 @@ export const Hero: React.FC<HeroProps> = ({ introPromise, onNavigateHash }) => {
     if (!row || !turnOut || !turnIn) return;
 
     const words = [turnOut, turnIn];
-    const fitWordmark = () => {
+    let lastAvail = -1;
+    let fitRafId = 0;
+
+    const fitWordmark = (force = false) => {
+      const avail = row.getBoundingClientRect().width;
+      if (!avail) return;
+      if (!force && Math.abs(avail - lastAvail) < 0.5) return;
+      lastAvail = avail;
+
       words.forEach((w) => {
         w.style.fontSize = '';
       });
-      const avail = row.getBoundingClientRect().width;
       const need = Array.from(turnOut.children).reduce(
         (sum, s) => sum + s.getBoundingClientRect().width,
         0
       );
-      if (!avail || need <= avail) return;
+      if (need <= avail) return;
       const size = parseFloat(getComputedStyle(turnOut).fontSize) * (avail / need) * 0.99;
       words.forEach((w) => {
         w.style.fontSize = `${size}px`;
       });
     };
 
-    fitWordmark();
+    const onFontFit = () => {
+      cancelAnimationFrame(fitRafId);
+      fitRafId = requestAnimationFrame(() => fitWordmark(true));
+    };
+
+    const scheduleFit = () => {
+      cancelAnimationFrame(fitRafId);
+      fitRafId = requestAnimationFrame(() => fitWordmark(false));
+    };
+
+    fitWordmark(true);
     if (document.fonts) {
-      document.fonts.ready.then(fitWordmark);
-      document.fonts.addEventListener('loadingdone', fitWordmark);
+      document.fonts.ready.then(onFontFit);
+      document.fonts.addEventListener('loadingdone', onFontFit);
     }
 
     let ro: ResizeObserver | null = null;
     if (typeof ResizeObserver !== 'undefined') {
-      ro = new ResizeObserver(fitWordmark);
+      ro = new ResizeObserver(scheduleFit);
       ro.observe(row);
     } else {
-      window.addEventListener('resize', fitWordmark);
+      window.addEventListener('resize', scheduleFit);
     }
 
     let rafId = 0;
@@ -113,10 +130,11 @@ export const Hero: React.FC<HeroProps> = ({ introPromise, onNavigateHash }) => {
     }
 
     return () => {
+      cancelAnimationFrame(fitRafId);
       cancelAnimationFrame(rafId);
       ro?.disconnect();
-      if (!ro) window.removeEventListener('resize', fitWordmark);
-      if (document.fonts) document.fonts.removeEventListener('loadingdone', fitWordmark);
+      if (!ro) window.removeEventListener('resize', scheduleFit);
+      if (document.fonts) document.fonts.removeEventListener('loadingdone', onFontFit);
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onScroll);
     };
